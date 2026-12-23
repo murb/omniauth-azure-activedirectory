@@ -2,8 +2,8 @@ PATH
   remote: .
   specs:
     omniauth-azure-activedirectory (1.1.0)
-      jwt (~> 2.2)
-      omniauth (~> 2.0)
+      jwt (> 2.2)
+      omniauth (> 2.0)
 
 GEM
   remote: https://rubygems.org/
@@ -83,11 +83,11 @@ PLATFORMS
 
 DEPENDENCIES
   omniauth-azure-activedirectory!
-  rake (~> 12.3)
-  rspec (~> 3.3)
-  rubocop (~> 0.93)
-  simplecov (~> 0.10)
-  webmock (~> 3.0)
+  rake (> 12.3)
+  rspec (> 3.3)
+  rubocop (> 0.93)
+  simplecov (> 0.10)
+  webmock (> 3.0)
 
 BUNDLED WITH
-   2.5.3
+  4.1.2
