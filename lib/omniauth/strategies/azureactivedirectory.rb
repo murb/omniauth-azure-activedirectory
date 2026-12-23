@@ -443,14 +443,17 @@ module OmniAuth
       #
       # @return Hash
       def verify_options
-        { verify_expiration: true,
-          algorithms: %w(RS256),
-          verify_not_before: true,
-          verify_iat: true,
-          verify_iss: true,
-          'iss' => issuer,
-          verify_aud: true,
-          'aud' => client_id }
+        issuer_check = ->(reported_issuer) {
+          Regexp.new("\\A#{issuer}$".gsub("{tenantid}", ".*")).match(reported_issuer)
+        }
+        {:verify_expiration => true,
+         :algorithms => %w[RS256],
+         :verify_not_before => true,
+         :verify_iat => true,
+         :verify_iss => true,
+         "iss" => (tenant == "common") ? issuer_check : issuer,
+         :verify_aud => true,
+         "aud" => client_id}
       end
 
       ##
